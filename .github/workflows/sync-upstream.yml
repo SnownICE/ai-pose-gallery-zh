@@ -12,13 +12,9 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
-      - name: Merge anhao/ai-pose-gallery-zh into fork main
+      - name: Sync fork with upstream anhao/ai-pose-gallery-zh
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          gh api -X POST "repos/${GITHUB_REPOSITORY}/merges" \
-            -f base=main \
-            -f head=anhao:main \
-            -f commit_message="chore: sync upstream anhao/ai-pose-gallery-zh"
-          echo "synced or already up to date"
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/merge-upstream" -f branch=main
