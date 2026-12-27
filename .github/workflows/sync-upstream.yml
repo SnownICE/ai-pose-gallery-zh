@@ -1,0 +1,24 @@
+name: Sync upstream
+
+on:
+  schedule:
+    - cron: "0 0 * * *"   # 每天 UTC 00:00 = 北京时间 08:00
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Merge anhao/ai-pose-gallery-zh into fork main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/merges" \
+            -f base=main \
+            -f head=anhao:main \
+            -f commit_message="chore: sync upstream anhao/ai-pose-gallery-zh"
+          echo "synced or already up to date"
